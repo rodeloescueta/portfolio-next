@@ -94,7 +94,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
           <section id="screenshots" className="mt-14 scroll-mt-24">
             <h2 className="mb-5 text-[26px] font-bold tracking-tight">Screenshots</h2>
-            <p className="mb-6 text-[15px] text-[var(--muted)]">From development and test environments with made-up data. Click to enlarge.</p>
+            <p className="mb-6 text-[15px] text-[var(--muted)]">From development and test environments with made-up data, so some titles are test placeholders. Click to enlarge.</p>
             <Gallery items={c.gallery} />
           </section>
         </div>

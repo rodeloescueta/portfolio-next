@@ -98,7 +98,7 @@ export const caseStudies: CaseStudy[] = [
     oneLiner: "The operating system for a creator-led media agency. Humans create, AI coordinates.",
     summary:
       "One app takes a piece of content from idea to published post, with AI handling the coordination. I led the engineering: architecture, infra, releases, the AI layer, and an MCP connector that lets Claude work inside the app.",
-    image: "/limitless-os.png",
+    image: "/limitless-os/card-publish-status.png",
     pills: ["The Limitless Company", "MCP · OAuth 2.1", "150 releases"],
     live: "LIVE · v0.150.0",
     role: "Lead Engineer",
@@ -114,7 +114,14 @@ export const caseStudies: CaseStudy[] = [
       { v: "34", k: "MCP tools" },
       { v: "19", k: "team members on it" },
     ],
-    gallery: [{ src: "/limitless-os.png", caption: "Sign-in. In-app screenshots coming." }],
+    gallery: [
+      { src: "/limitless-os/card-publish-status.png", caption: "A card's publish status: every platform confirmed live" },
+      { src: "/limitless-os/pipeline-kanban.png", caption: "The content pipeline, Kanban view (QA test data)" },
+      { src: "/limitless-os/client-approvals.png", caption: "Client portal: pieces waiting on the client's review" },
+      { src: "/limitless-os/permissions.png", caption: "Per-person permissions, starting from a role" },
+      { src: "/limitless-os/integrations.png", caption: "AI connectors: Claude and other AI apps reach Limitless OS over MCP" },
+      { src: "/limitless-os.png", caption: "Sign-in" },
+    ],
   },
 ];
 
