@@ -63,7 +63,7 @@ export default function Hero() {
         {hero.headline[0]}<span className="text-[var(--accent)]">{hero.headline[1]}</span>{hero.headline[2]}
       </h1>
       <p className="mt-5 max-w-[640px] text-base leading-relaxed text-balance text-[var(--muted)] sm:text-lg">
-        {hero.lede.map((p, i) => (p.b ? <b key={i} className="font-medium text-[var(--text)]">{p.t}</b> : <span key={i}>{p.t}</span>))}
+        {hero.lede}
       </p>
 
       <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-4 sm:flex sm:gap-10">

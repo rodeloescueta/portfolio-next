@@ -14,13 +14,7 @@ export const site = {
 export const hero = {
   status: "Building AI into operations",
   headline: ["I ship AI into ", "real operations", ", not demos."],
-  lede: [
-    { t: "A forward-deployed engineer at heart: I go where the problem lives, build the system end to end, and stay until the team uses it every day. " },
-    { t: "Limitless OS", b: true },
-    { t: " runs a media agency with Claude plugged in; " },
-    { t: "IRIS", b: true },
-    { t: " runs an ISP with 30k+ subscribers." },
-  ],
+  lede: "A forward-deployed engineer at heart: I go where the problem lives, build the system end to end, and stay until the team uses it every day.",
 };
 
 export const stats = [
