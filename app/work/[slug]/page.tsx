@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import AgentConsole from "@/components/agent-console";
 import Gallery from "@/components/lightbox";
 import { loadCaseStudy, slugify } from "@/lib/case-study";
 import { caseStudies } from "@/lib/content";
@@ -72,6 +73,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               {toc.map((t) => (
                 <li key={t.id}><a href={`#${t.id}`} className="-ml-px block border-l border-transparent pl-3 text-[13px] text-[var(--muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]">{t.title}</a></li>
               ))}
+              {slug === "iris" && <li><a href="#try-it" className="-ml-px block border-l border-transparent pl-3 text-[13px] text-[var(--muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]">Try the scope check</a></li>}
               <li><a href="#screenshots" className="-ml-px block border-l border-transparent pl-3 text-[13px] text-[var(--muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]">Screenshots</a></li>
             </ul>
             <div className="kicker mt-8 mb-3 text-[11px]">Stack</div>
@@ -91,6 +93,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               {body}
             </ReactMarkdown>
           </div>
+
+          {slug === "iris" && (
+            <section id="try-it" className="mt-14 scroll-mt-24">
+              <h2 className="mb-3 text-[26px] font-bold tracking-tight">Try the scope check</h2>
+              <p className="text-[15px] leading-relaxed text-[var(--muted)]">A small interactive version of the agent pattern above, with made-up data. Pick an agent, ask a question, and watch the API allow or refuse it based on the scopes on that agent&apos;s key.</p>
+              <AgentConsole />
+            </section>
+          )}
 
           <section id="screenshots" className="mt-14 scroll-mt-24">
             <h2 className="mb-5 text-[26px] font-bold tracking-tight">Screenshots</h2>

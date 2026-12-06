@@ -87,3 +87,15 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* hero spotlight: brightens the grid around the cursor */
+.hero-spot::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), var(--accent-soft), transparent 70%);
+  transition: opacity .3s;
+}
+.hero-spot > :not(.absolute) { position: relative; z-index: 1; }
+
+/* project rail */
+.rail { scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }

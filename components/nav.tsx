@@ -2,9 +2,8 @@ import Link from "next/link";
 import ThemeToggle from "./theme-toggle";
 
 const links = [
-  { href: "/#work", label: "Work" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#skills", label: "Skills" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#case-studies", label: "Case studies" },
   { href: "/#contact", label: "Contact" },
 ];
 
