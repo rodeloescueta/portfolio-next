@@ -1,32 +1,5 @@
 <!-- Case study content for /work/iris. Not rendered yet (UI pass pending). Source: Rodelo's IRIS agent, 2026-12-06. The Dec 2026 credential-attack story is intentionally excluded (Rodelo, 2026-12-06). -->
 
-# IRIS: the operating platform for a Philippine ISP
-
-**An ISP's operating system, with AI agents its staff use every day.**
-
-| | |
-|---|---|
-| **Role** | Principal Systems Architect, Imperial Network. Architect and technical lead of IRIS. |
-| **Team (by role)** | Me, a full-stack developer reporting to me, a second developer (fiber and device management), a NOC developer, a systems maintainer who runs QA passes, and the network engineering team. |
-| **Timeline** | February 2026 to now (December 2026). |
-| **Status** | Live in production. Used daily by billing, support, NOC, finance, sales and warehouse staff. |
-
----
-
-## At a glance
-
-| | |
-|---|---|
-| **9** | branches running on IRIS |
-| **30k+** | subscribers across all branches, with the last branches onboarding by January 2027 |
-| **160k+** | invoices issued from IRIS |
-| **42k+** | support tickets, almost all from Facebook Messenger |
-| **850+** | merged pull requests (6,500+ commits) |
-| **198** | data models, **280** database migrations |
-| **6** | role-based AI agents, about **20** staff talking to them in team chat |
-
----
-
 ## The problem
 
 Before IRIS, Imperial Network ran on UISP/UCRM, Ubiquiti's network and billing suite, plus side tools: a separate payment portal, a kanban board for B2B sales, and spreadsheets.
@@ -39,8 +12,6 @@ What hurt:
 - **Off-the-shelf options did not fit.** Commercial ISP suites were priced per subscriber at a level that did not make sense at 10k+ customers. Open-source options were either too small, too narrow (network only), or poorly documented.
 
 Why build in-house: full control of the data, no per-subscriber license, and a platform shaped around the company's own operations. The company also wanted AI help that could read real customer and network data, which none of the boxed products offered.
-
----
 
 ## What I built
 
@@ -58,8 +29,6 @@ In progress or limited:
 
 - **HR and payroll:** live for HR staff; payroll cut-off runs not switched on yet.
 - **Fiber and device management (OLT, TR-069):** partly live, built mainly by a teammate.
-
----
 
 ## The AI layer
 
@@ -87,8 +56,6 @@ In progress or limited:
 ### Evaluation
 - A practice screen lets staff test the Messenger AI and save test cases. A formal eval suite built from those cases gates the January release; there is no published score yet.
 
----
-
 ## Architecture
 
 **Stack:** Next.js 16, React 19, TypeScript, Prisma 7, PostgreSQL, Redis, BullMQ, Docker Compose, Tailwind CSS with shadcn/ui. Self-hosted on a company server.
@@ -107,9 +74,7 @@ In progress or limited:
                               +--> Payment gateway (checkout + webhooks)
 ```
 
-See `/iris/08-architecture.png` for the drawn version.
-
----
+The drawn version is in the screenshots below.
 
 ## Engineering practice
 
@@ -120,8 +85,6 @@ See `/iris/08-architecture.png` for the drawn version.
 - **Monitoring:** server and container resource monitoring, and an hourly watch job that posts anything unusual to a private team channel.
 - **Security, by principle:** two-factor login required for privileged roles, permissions per section and action, branch data isolation, least-privilege keys for machines, secrets never in the repo, database and internal services never exposed to the internet, a default-deny firewall, and automatic OS security updates.
 - **AI-assisted engineering:** I build with AI coding agents running in parallel work lanes. I write the specs, review each change before it merges, and run every production deploy.
-
----
 
 ## Hard problems
 
@@ -145,34 +108,15 @@ See `/iris/08-architecture.png` for the drawn version.
 - **What broke:** the first parity check between the two systems failed 7 of 8 checks.
 - **Fix:** a cleanup plan agreed with finance, repeat dry runs on restored backups, a go/no-go checklist, and a weekend switch. The first IRIS bill run for the branch matched the simulation exactly.
 
----
-
 ## Results
 
 - **9 branches** now run on IRIS. The largest switched its billing off UISP on 22 November 2026.
 - **The old UISP customer portal is closed.** Customers are sent to the IRIS pay page.
 - **Support moved into one place:** 175k+ customer Messenger messages and 113k+ staff replies handled inside IRIS since June 2026.
 - **AI is in daily use** by about 17 staff in the last 30 days.
-- **Time saved, collection rate change, uptime:** [UNVERIFIED]. Not measured yet.
-
----
+- **Time saved, collection rate and uptime:** not measured yet. That is the next thing to instrument.
 
 ## What's next
 
 - Release the Messenger AI to customers in January 2027, gated by an eval set built from anonymised real conversations.
 - Give the agents live network data for every branch, and add actions behind human approval.
-
----
-
-## Screenshots
-
-All screenshots come from a local development copy with made-up seed data. Names, contact details, account numbers and amounts tied to a customer are masked.
-
-1. `/iris/01-dashboard.png`: operations dashboard
-2. `/iris/02-client-detail.png`: customer profile
-3. `/iris/03-invoice.png`: invoice
-4. `/iris/04-deal-pipeline.png`: B2B deal pipeline board (fictional demo deals)
-5. `/iris/05-tickets.png`: support ticket queue
-6. `/iris/06-ticket-detail.png`: ticket with line check, outage notice and billing
-7. `/iris/07-agent-hq.png`: Agent HQ
-8. `/iris/08-architecture.png`: architecture diagram

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rodelo Escueta · CV</title>
+<!-- Source for public/CV.pdf. Regenerate with: node cv/build.mjs -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 11mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Geist, system-ui, sans-serif; color: #18181b; font-size: 9.1pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mono { font-family: "Geist Mono", monospace; }
+  a { color: inherit; text-decoration: none; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #18181b; padding-bottom: 10px; }
+  h1 { white-space: nowrap; font-size: 24pt; letter-spacing: -0.03em; line-height: 1; }
+  .title { margin-top: 6px; font-size: 11pt; color: #12a150; font-weight: 600; }
+  .contact { text-align: right; font-size: 8.4pt; color: #52525b; line-height: 1.6; }
+  h2 { font-family: "Geist Mono", monospace; font-size: 8pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; margin: 12px 0 6px; }
+  .summary { font-size: 10pt; color: #27272a; margin-top: 12px; }
+  .summary b { color: #18181b; }
+  .job { margin-bottom: 8px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .role { font-weight: 600; font-size: 10.4pt; }
+  .org { color: #12a150; font-weight: 500; }
+  .date { font-family: "Geist Mono", monospace; font-size: 8pt; color: #71717a; white-space: nowrap; }
+  ul { padding-left: 14px; margin-top: 3px; }
+  li { margin: 2px 0; color: #3f3f46; }
+  li b { color: #18181b; font-weight: 600; }
+  .stack { font-family: "Geist Mono", monospace; font-size: 7.6pt; color: #71717a; margin-top: 3px; }
+  .skills { display: grid; grid-template-columns: 105px 1fr; gap: 4px 10px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: #3f3f46; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+  .proj b { font-weight: 600; }
+  .proj { color: #3f3f46; break-inside: avoid; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Rodelo Escueta</h1>
+      <div class="title">Principal Systems Architect</div>
+    </div>
+    <div class="contact mono">
+      <a href="mailto:rodeloescuetacx@gmail.com">rodeloescuetacx@gmail.com</a><br />
+      <a href="https://rodelodev.vercel.app">rodelodev.vercel.app</a><br />
+      <a href="https://www.linkedin.com/in/rodelo-escueta-7267751a4/">linkedin.com/in/rodelo-escueta-7267751a4</a> · <a href="https://github.com/rodeloescueta">github.com/rodeloescueta</a><br />
+      Philippines · UTC+8 · Remote
+    </div>
+  </header>
+
+  <p class="summary">
+    End-to-end engineer with 10+ years building production systems, now focused on <b>putting AI to work inside real operations</b>. I lead the platform that runs a Philippine ISP (<b>30k+ subscribers, 9 branches</b>) and designed the <b>role-scoped AI agents</b> its staff use daily. I am lead engineer on an AI content OS with <b>150 production releases</b> and a <b>production MCP connector with its own OAuth 2.1 server</b>. Comfortable from schema design and least-privilege APIs to Docker, Proxmox and on-call recovery.
+  </p>
+
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head"><div><span class="role">Principal Systems Architect</span> · <span class="org">Imperial Network</span> (ISP, Philippines)</div><span class="date">Mar 2026 to now</span></div>
+    <ul>
+      <li>Architect and technical lead of <b>IRIS</b>, the in-house platform that replaced UISP branch by branch: billing and collections, support desk, MikroTik network actions, B2B sales, finance, procurement and inventory.</li>
+      <li><b>9 branches, 30k+ subscribers, 160k+ invoices, 42k+ support tickets</b> on IRIS; 850+ merged PRs, 198 data models. Largest branch's billing switched off UISP with the first bill run matching the simulation exactly.</li>
+      <li>Designed <b>6 role-based AI agents</b> (help desk, NOC, field ops, sales, marketing, dev) used by ~20 staff in team chat. Built the <b>read-only agent API</b>: 18 endpoints, scoped keys with role, scopes, branch limits and expiry, two gates on every call.</li>
+      <li>Built Agent HQ inside IRIS and a private Docker network so agent keys never reach the browser or the internet. Added a <b>live network scope</b> after agents misread a stale "last seen" field as offline.</li>
+    </ul>
+    <div class="stack">Next.js 16 · React 19 · TypeScript · Prisma 7 · PostgreSQL · Redis · BullMQ · Docker · MikroTik REST · LLM agents</div>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><div><span class="role">Growth Systems Engineer</span> · <span class="org">The Limitless Company</span> (US, remote)</div><span class="date">Apr 2026 to now</span></div>
+    <ul>
+      <li>Lead engineer on <b>Limitless OS</b>, the operating system for a creator-led media agency: content pipeline, client approval portal (PWA), Mux video review, social scheduling, per-client playbooks.</li>
+      <li>Turned the founder's clickable prototype into a production app with Postgres, RBAC and multi-tenancy. <b>150 releases, 1,672 merged PRs, 16,077 automated tests</b>.</li>
+      <li>Built the <b>MCP connector</b> (34 tools, own OAuth 2.1 server, per-user permissions) so Claude and other AI apps work inside the product, and the <b>Intelligence Layer</b> (Ask assistant, briefs, handoff summaries) with model allowlists, budgets and audit logs.</li>
+      <li>Own infra and releases: VPS to Vercel + Supabase cutover, QA environment, nightly CI with drift and eval gates, gated release pipeline. Lead developer on limitless.inc and ajkumar.com.</li>
+    </ul>
+    <div class="stack">Next.js 16 · Prisma 7 · Supabase · Vercel · OpenRouter · MCP · OAuth 2.1 · GitHub Actions · Sentry</div>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><div><span class="role">Technical Lead</span> · <span class="org">Polianna</span> (SEO, US, remote)</div><span class="date">2024 to now</span></div>
+    <ul>
+      <li>Technical lead for internal SEO tooling: multi-site WordPress publishing, Common Crawl data pipelines and link-research tools.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><div><span class="role">Lead Software Engineer</span> · <span class="org">Outgive</span> (Canada, remote)</div><span class="date">2021 to 2026</span></div>
+    <ul>
+      <li>Built analytics on clients' Amazon sales and profit (Amazon SP-API, Rainforest, Gmail, Braintree, Zoho) and a CRM covering lead to proposal to client. Stayed on as sole developer after the team shrank from 12.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head"><div><span class="role">AutoCAD designer to Full-Stack Team Lead</span> · <span class="org">HRD</span> (Japanese company, Philippines)</div><span class="date">2010 to 2021</span></div>
+    <ul>
+      <li>Self-taught developer from 2015, promoted to Full-Stack Team Lead in 2017. Led internal systems: document control, production monitoring, internal mail and a single sign-on hub (Vue, Node, CouchDB, AWS Lambda).</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>AI &amp; agents</dt><dd>MCP servers, OAuth 2.1, LLM APIs (OpenRouter, OpenAI, Gemini), agent tool design, scoped agent keys, pgvector retrieval, AI-assisted engineering</dd>
+    <dt>Backend</dt><dd>TypeScript, Node.js, Next.js, Prisma, Drizzle, BullMQ, Express, Python</dd>
+    <dt>Data</dt><dd>PostgreSQL, Redis, Supabase, DynamoDB, MySQL, CouchDB</dd>
+    <dt>Infra</dt><dd>Docker, Nginx, Ubuntu, Proxmox, Vercel, AWS, Cloudflare, GitHub Actions, Sentry, Uptime Kuma</dd>
+    <dt>Integrations</dt><dd>MikroTik REST, UISP, Meta Pixel + CAPI, GTM, GoHighLevel, Mux, Amazon SP-API, Braintree, Zoho, WordPress API</dd>
+  </dl>
+
+</body>
+</html>
