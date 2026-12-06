@@ -83,7 +83,7 @@ export default function ProjectRail({ cards }: { cards: RailCard[] }) {
     const a = Math.abs(off);
     if (a === 0) return { x: "0%", scale: 1, opacity: 1, blur: 0, z: 30 };
     if (a === 1) return { x: `${off * 68}%`, scale: 0.84, opacity: 0.55, blur: 2, z: 20 };
-    if (a === 2) return { x: `${off * 118}%`, scale: 0.7, opacity: 0.22, blur: 4, z: 10 };
+    if (a === 2) return { x: `${Math.sign(off) * 118}%`, scale: 0.7, opacity: 0.22, blur: 4, z: 10 };
     return { x: `${Math.sign(off) * 150}%`, scale: 0.6, opacity: 0, blur: 6, z: 0 };
   };
 
