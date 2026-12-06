@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import AgentConsole from "@/components/agent-console";
 import Reveal from "@/components/reveal";
+import SiteCarousel from "@/components/site-carousel";
 import Stats from "@/components/stats";
 import { alsoBuilt, caseStudies, experience, featuredExtra, hero, site, skills } from "@/lib/content";
 
@@ -60,17 +61,14 @@ export default function Home() {
         </div>
 
         <Reveal className="mt-4">
-          <a href={featuredExtra.href} target="_blank" rel="noopener noreferrer" className="panel group grid items-center gap-6 p-6 no-underline transition-colors hover:border-[var(--accent)] md:grid-cols-[1fr_1.1fr]">
+          <div className="panel grid items-center gap-6 p-6 md:grid-cols-[1fr_1.1fr]">
             <div className="flex flex-col gap-3">
-              <div className="flex flex-wrap gap-1.5">{featuredExtra.pills.map((p) => <span key={p} className="pill">{p}</span>)}</div>
+              <div className="flex flex-wrap gap-1.5">{featuredExtra.slides.map((sl) => <a key={sl.label} href={sl.href} target="_blank" rel="noopener noreferrer" className="pill no-underline hover:text-[var(--text)]">{sl.label}</a>)}</div>
               <h3 className="text-xl font-bold tracking-tight">{featuredExtra.title}</h3>
               <p className="text-[15px] leading-relaxed text-[var(--muted)]">{featuredExtra.summary}</p>
-              <span className="mono text-[12px] text-[var(--text)] group-hover:text-[var(--accent)]">Visit limitless.inc ↗</span>
             </div>
-            <div className="overflow-hidden rounded-lg border border-[var(--line)]">
-              <Image src={featuredExtra.image} alt="limitless.inc homepage" width={1600} height={900} className="aspect-[16/9] h-auto w-full object-cover" sizes="(min-width: 768px) 560px, 100vw" />
-            </div>
-          </a>
+            <SiteCarousel slides={featuredExtra.slides} />
+          </div>
         </Reveal>
 
         <div className="mt-12">
