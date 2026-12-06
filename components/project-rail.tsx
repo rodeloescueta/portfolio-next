@@ -72,7 +72,12 @@ export default function ProjectRail({ cards }: { cards: RailCard[] }) {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
   const n = cards.length;
-  const go = (d: number) => setActive((i) => Math.max(0, Math.min(n - 1, i + d)));
+  // Circular: wraps past either end, so both sides always show neighbours.
+  const go = (d: number) => setActive((i) => (((i + d) % n) + n) % n);
+  const offset = (i: number) => {
+    const o = (((i - active) % n) + n) % n;
+    return o > n / 2 ? o - n : o;
+  };
 
   const look = (off: number) => {
     const a = Math.abs(off);
@@ -94,7 +99,7 @@ export default function ProjectRail({ cards }: { cards: RailCard[] }) {
         onDragEnd={(_, info) => { if (info.offset.x < -60) go(1); else if (info.offset.x > 60) go(-1); }}
       >
         {cards.map((c, i) => {
-          const off = i - active, l = look(off), isActive = off === 0;
+          const off = offset(i), l = look(off), isActive = off === 0;
           const cls = "group flex h-full flex-col overflow-hidden rounded-[18px] border bg-[var(--bg2)] no-underline transition-colors " + (isActive ? "border-[var(--line2)] hover:border-[var(--accent)]" : "border-[var(--line)]");
           const inner = isActive && c.href
             ? (c.external ? <a href={c.href} target="_blank" rel="noopener noreferrer" className={cls}><CardBody c={c} /></a> : <Link href={c.href} className={cls}><CardBody c={c} /></Link>)
@@ -129,7 +134,7 @@ export default function ProjectRail({ cards }: { cards: RailCard[] }) {
         </div>
         <div className="flex gap-2">
           {([-1, 1] as const).map((d) => (
-            <button key={d} onClick={() => go(d)} disabled={d === -1 ? active === 0 : active === n - 1}
+            <button key={d} onClick={() => go(d)}
               aria-label={d === -1 ? "Previous project" : "Next project"}
               className="h-10 w-10 cursor-pointer rounded-full border border-[var(--line2)] bg-[var(--bg2)] text-[var(--text)] transition-colors hover:border-[var(--accent)] disabled:cursor-default disabled:opacity-35">
               {d === -1 ? "←" : "→"}
