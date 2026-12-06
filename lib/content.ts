@@ -143,7 +143,7 @@ export const experience = [
   {
     role: "Principal Systems Architect",
     org: "Imperial Network · Philippines",
-    date: "Since 2026",
+    date: "2025",
     text: "Architect and technical lead of IRIS, the in-house platform that runs the ISP: billing, support, network actions and finance for 30k+ subscribers across 9 branches. Replaced UISP branch by branch. Designed the role-scoped AI agents staff use every day and built the least-privilege API they read from.",
   },
   {
@@ -155,7 +155,7 @@ export const experience = [
   {
     role: "Technical Lead",
     org: "Polianna · US, remote",
-    date: "Since 2024",
+    date: "2024",
     text: "Technical lead for an SEO company's internal tooling: multi-site WordPress publishing, Common Crawl data pipelines and link-research tools.",
   },
   {
