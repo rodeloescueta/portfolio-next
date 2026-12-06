@@ -119,14 +119,15 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const featuredExtra = {
-  title: "Limitless Websites",
-  company: "The Limitless Company",
+  title: "Websites",
+  company: "The Limitless Company · Imperial Network",
   summary:
-    "Lead developer on the company's web properties: the agency site, the founder's personal brand site (rebuilt from WordPress), and the application funnel. CRM-wired lead forms, full tracking, 12 uptime monitors, and a homepage about 2.8 MB lighter.",
+    "Lead developer on The Limitless Company's web properties (the agency site, the founder's brand site rebuilt from WordPress, and the application funnel) and, since 2025, Imperial Network's public site. CRM-wired lead forms, full tracking, 12 uptime monitors, and a homepage about 2.8 MB lighter.",
   slides: [
     { src: "/sites/limitless-inc.png", label: "limitless.inc", href: "https://limitless.inc", note: "Agency site, blog and admin. Moved off a VPS to Vercel + Supabase." },
     { src: "/sites/ajkumar.png", label: "ajkumar.com", href: "https://ajkumar.com", note: "Founder's brand site, rebuilt from WordPress for speed and AI search." },
     { src: "/sites/go-limitless.png", label: "go.limitless.inc", href: "https://go.limitless.inc", note: "Application funnel: video, multi-step application, booking." },
+    { src: "/sites/imperialnetworkph.png", label: "imperialnetworkph.com", href: "https://imperialnetworkph.com", note: "Imperial Network's public site with coverage search. Where my Imperial work started, as a freelancer in 2025." },
   ],
 };
 
@@ -144,7 +145,7 @@ export const experience = [
     role: "Principal Systems Architect",
     org: "Imperial Network · Philippines",
     date: "2025",
-    text: "Architect and technical lead of IRIS, the in-house platform that runs the ISP: billing, support, network actions and finance for 30k+ subscribers across 9 branches. Replaced UISP branch by branch. Designed the role-scoped AI agents staff use every day and built the least-privilege API they read from.",
+    text: "Started in 2025 as a freelancer building the company website, then joined as Principal Systems Architect. Architect and technical lead of IRIS, the in-house platform that runs the ISP: billing, support, network actions and finance for 30k+ subscribers across 9 branches. Replaced UISP branch by branch. Designed the role-scoped AI agents staff use every day and built the least-privilege API they read from.",
   },
   {
     role: "Growth Systems Engineer",
