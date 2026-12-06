@@ -13,7 +13,7 @@ export default function OgImage() {
           <div style={{ display: "flex", flexWrap: "wrap", fontSize: 76, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>
             <span>I ship AI into&nbsp;</span><span style={{ color: "#3ddc84" }}>real operations</span><span>, not demos.</span>
           </div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 28, color: "#8b929c" }}>IRIS · 30k+ subscribers, 6 AI agents   |   Limitless OS · MCP connector</div>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 28, color: "#8b929c" }}>Limitless OS · MCP connector   |   IRIS · 30k+ subscribers, 6 AI agents</div>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#5a616b" }}>Rodelo Escueta · Principal Systems Architect</div>
       </div>

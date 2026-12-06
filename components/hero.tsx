@@ -11,32 +11,39 @@ const chips = [
   { href: "#contact", label: "Contact", icon: "✉" },
 ];
 
-// Mouse effect: the avatar tilts toward the cursor and a soft spotlight lights the grid under it.
-// Plain DOM transforms + CSS variables, so it never depends on WebGL.
+// Avatar tilts toward the cursor (max 6°, always a perfect circle) and the 👋 waves on load
+// and when the pointer comes near. Nothing moves under prefers-reduced-motion.
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const face = useRef<HTMLDivElement>(null);
+  const wave = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const el = root.current, f = face.current;
-    if (!el || !f || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0, tx = 0, ty = 0, cx = 0, cy = 0;
+    const el = root.current, f = face.current, w = wave.current;
+    if (!el || !f || !w || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const doWave = () => { w.classList.remove("waving"); void w.offsetWidth; w.classList.add("waving"); };
+    const t0 = setTimeout(doWave, 500);
+    let raf = 0, tx = 0, ty = 0, cx = 0, cy = 0, near = false;
     const onMove = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", `${e.clientX - r.left}px`);
       el.style.setProperty("--my", `${e.clientY - r.top}px`);
       const fr = f.getBoundingClientRect();
-      tx = (e.clientX - (fr.left + fr.width / 2)) / window.innerWidth;
-      ty = (e.clientY - (fr.top + fr.height / 2)) / window.innerHeight;
+      const dx = e.clientX - (fr.left + fr.width / 2), dy = e.clientY - (fr.top + fr.height / 2);
+      tx = Math.max(-1, Math.min(1, dx / (window.innerWidth / 2)));
+      ty = Math.max(-1, Math.min(1, dy / (window.innerHeight / 2)));
+      const isNear = Math.hypot(dx, dy) < fr.width * 1.1;
+      if (isNear && !near) doWave();
+      near = isNear;
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const tick = () => {
-      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
-      f.style.transform = `perspective(700px) rotateY(${cx * 28}deg) rotateX(${-cy * 28}deg) translate3d(${cx * 14}px, ${cy * 14}px, 0)`;
+      cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
+      f.style.transform = `perspective(900px) rotateY(${cx * 6}deg) rotateX(${-cy * 6}deg)`;
       raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(tick) : 0;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => { window.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); };
+    return () => { clearTimeout(t0); window.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); };
   }, []);
 
   return (
@@ -44,8 +51,10 @@ export default function Hero() {
       <div ref={face} className="relative will-change-transform">
         <div className="absolute -inset-3 rounded-full bg-[var(--accent)] opacity-25 blur-2xl" />
         <Image src="/avatar.jpg" alt="Rodelo Escueta" width={200} height={200} priority
-          className="relative h-40 w-40 rounded-full border-2 border-[var(--accent)] object-cover shadow-2xl sm:h-48 sm:w-48" />
-        <span className="absolute -right-1 bottom-3 rounded-full border border-[var(--line2)] bg-[var(--bg2)] px-2 py-0.5 text-lg" aria-hidden>👋</span>
+          className="relative aspect-square h-40 w-40 shrink-0 rounded-full border-2 border-[var(--accent)] object-cover shadow-2xl sm:h-48 sm:w-48" />
+        <span className="absolute -right-1 bottom-3 rounded-full border border-[var(--line2)] bg-[var(--bg2)] px-2 py-0.5 text-lg" aria-hidden>
+          <span ref={wave} className="inline-block origin-[70%_80%]">👋</span>
+        </span>
       </div>
 
       <p className="mt-8 text-lg text-[var(--muted)]">Hey, I&apos;m Rodelo</p>

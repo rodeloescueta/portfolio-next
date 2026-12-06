@@ -30,7 +30,7 @@ const AMBIENT: [string, string][] = [
 type NodeState = "" | "active" | "denied";
 type Reply = { who: string; text: string; tone: "idle" | "ok" | "deny" | "busy" };
 
-export default function AgentConsole() {
+export default function AgentConsole({ stacked = false }: { stacked?: boolean }) {
   const [agent, setAgent] = useState<AgentKey>("cicero");
   const [busy, setBusy] = useState(false);
   const [nodes, setNodes] = useState<Record<string, NodeState>>({});
@@ -139,8 +139,8 @@ export default function AgentConsole() {
         <div className="mono hidden text-[12px] text-[var(--dim)] sm:block">demo data</div>
       </div>
 
-      <div className="grid md:grid-cols-[1fr_300px]">
-        <div className="border-b border-[var(--line)] p-4 md:border-r md:border-b-0">
+      <div className={stacked ? "grid" : "grid md:grid-cols-[1fr_300px]"}>
+        <div className={stacked ? "border-b border-[var(--line)] p-4" : "border-b border-[var(--line)] p-4 md:border-r md:border-b-0"}>
           <svg ref={svg} viewBox="0 0 760 300" className="block h-auto w-full" role="img" aria-label="A staff question flows to an AI agent, through a scope check, to the read-only IRIS API">
             <path id="w1" className={wireCls("w1")} d="M150 150 L245 150" />
             <path id="w2" className={wireCls("w2")} d="M395 150 L470 150" />

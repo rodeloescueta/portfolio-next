@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import AgentConsole from "@/components/agent-console";
+import CountUp from "@/components/count-up";
 import Gallery from "@/components/lightbox";
 import { loadCaseStudy, slugify } from "@/lib/case-study";
 import { caseStudies } from "@/lib/content";
@@ -58,7 +59,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-[var(--line2)] bg-[var(--line)] sm:grid-cols-3 lg:grid-cols-6">
           {c.stats.map((s) => (
             <div key={s.k} className="bg-[var(--bg2)] p-5">
-              <div className="text-[28px] font-bold tracking-tight tabular-nums">{s.v}</div>
+              <div className="text-[28px] font-bold tracking-tight tabular-nums"><CountUp value={s.v} /></div>
               <div className="mono mt-1 text-[11px] text-[var(--muted)]">{s.k}</div>
             </div>
           ))}
@@ -98,7 +99,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <section id="try-it" className="mt-14 scroll-mt-24">
               <h2 className="mb-3 text-[26px] font-bold tracking-tight">Try the scope check</h2>
               <p className="text-[15px] leading-relaxed text-[var(--muted)]">A small interactive version of the agent pattern above, with made-up data. Pick an agent, ask a question, and watch the API allow or refuse it based on the scopes on that agent&apos;s key.</p>
-              <AgentConsole />
+              <AgentConsole stacked />
             </section>
           )}
 

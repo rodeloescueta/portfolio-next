@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CountUp from "@/components/count-up";
 import Hero from "@/components/hero";
 import ProjectRail, { type RailCard } from "@/components/project-rail";
 import Reveal from "@/components/reveal";
@@ -38,7 +39,7 @@ export default function Home() {
 
       <div className="wrap">
         <section id="projects" className="scroll-mt-20 pt-16">
-          <SectionHead kicker="Projects" title="Things I've built" sub="Production systems first. Swipe or use the arrows." />
+          <SectionHead kicker="Projects" title="Things I've built" sub="Production systems first. Click a side card, swipe, or use the arrows." />
           <ProjectRail cards={cards} />
         </section>
 
@@ -60,7 +61,7 @@ export default function Home() {
                   <div className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)]">
                     {c.stats.slice(0, 3).map((s) => (
                       <div key={s.k} className="bg-[var(--bg2)] p-3">
-                        <div className="text-lg font-bold tabular-nums">{s.v}</div>
+                        <div className="text-lg font-bold tabular-nums"><CountUp value={s.v} /></div>
                         <div className="mono text-[10.5px] text-[var(--muted)]">{s.k}</div>
                       </div>
                     ))}

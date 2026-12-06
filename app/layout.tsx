@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import Constellation from "@/components/constellation";
 import Nav from "@/components/nav";
+import SmoothCursor from "@/components/smooth-cursor";
 import Footer from "@/components/footer";
 import { site } from "@/lib/content";
 import "./globals.css";
@@ -30,9 +32,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <Constellation />
         <Nav />
         <main className="relative z-[1]">{children}</main>
         <Footer />
+        <SmoothCursor />
         <Analytics />
       </body>
     </html>
