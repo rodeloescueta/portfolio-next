@@ -56,17 +56,13 @@ import {
   SiSocketdotio,
 } from "react-icons/si";
 import betterSellerImg from "@/public/better-seller.png";
-import mrcImg from "@/public/mrc.png";
-import hrdSystemImg from "@/public/hrd-system.png";
-import pmsImg from "@/public/pms.png";
-import hrdDocImg from "@/public/hrd-docs.png";
-import internalWebMailImg from "@/public/internal-web-mail.png";
 import articleToolImg from "@/public/article-tool.png";
 import scrtImg from "@/public/scrt.png";
 import wordpressSubmitterImg from "@/public/Wordpress-submitter.png";
 import wikiToolImg from "@/public/wiki-tool.png";
-import naxosImg from "@/public/naxos.png";
 import konkerImg from "@/public/konker.png";
+import limitlessOsImg from "@/public/limitless-os.png";
+import limitlessSitesImg from "@/public/limitless-websites.png";
 
 export const links = [
   {
@@ -93,12 +89,20 @@ export const links = [
 
 export const experiencesData = [
   {
+    title: "Growth Systems Engineer",
+    location: "The Limitless Company, Remote",
+    description:
+      "Lead engineer on Limitless OS, the agency's AI-powered operating system: architecture, infrastructure, release pipeline, the AI Intelligence Layer, and an MCP connector with its own OAuth 2.1 server. Also lead developer on the company's websites and lead funnels.",
+    icon: React.createElement(CgWorkAlt),
+    date: "2026 - Present",
+  },
+  {
     title: "Sr. Full-Stack Developer",
     location: "Outgive, Canada",
     description:
-      "Integrated multiple APIs (Rainforest API, Amazon SP API, Gmail, Braintree, Zoho) to deliver comprehensive analytics on clients' sales and profits. Developed a complete CRM system managing the entire business process from lead generation through sales stages, proposal creation, to client acquisition. Currently the sole remaining developer after the team was reduced from 12 members due to company-wide layoffs.",
+      "Integrated multiple APIs (Rainforest API, Amazon SP API, Gmail, Braintree, Zoho) to deliver comprehensive analytics on clients' sales and profits. Developed a complete CRM system managing the entire business process from lead generation through sales stages, proposal creation, to client acquisition. Stayed on as the sole developer after the team shrank from 12 during company-wide layoffs.",
     icon: React.createElement(FaReact),
-    date: "2021 - Present",
+    date: "2021 - 2026",
   },
   {
     title: "Freelance Developer",
@@ -135,6 +139,44 @@ export const experiencesData = [
 ] as const;
 
 export const projectsData = [
+  {
+    title: "Limitless OS",
+    link: "#",
+    description:
+      "The operating system for a creator-led media agency. One app takes content from idea to published post, with AI handling the coordination. Lead engineer: architecture, infra, release pipeline, the AI layer, and an MCP connector that lets Claude work inside the app. 150 production releases, 16,000+ automated tests.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Supabase",
+      "Vercel",
+      "OpenRouter",
+      "MCP",
+      "OAuth 2.1",
+      "Mux",
+      "GitHub Actions",
+    ],
+    imageUrl: limitlessOsImg,
+  },
+  {
+    title: "Limitless Websites",
+    link: "https://limitless.inc",
+    description:
+      "Lead developer on The Limitless Company's web properties: the agency site, the founder's personal brand site (ajkumar.com, rebuilt from WordPress), and the application funnel. CRM-wired lead forms, full tracking, 12 uptime monitors, and a lighter homepage with about 2.8 MB less JavaScript.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind",
+      "Prisma",
+      "Vercel",
+      "GoHighLevel",
+      "GTM",
+      "Meta Pixel",
+      "Uptime Kuma",
+    ],
+    imageUrl: limitlessSitesImg,
+  },
   {
     title: "Better-seller",
     link: "https://agency.betterseller.com/",
@@ -232,63 +274,6 @@ export const projectsData = [
       "WordPress",
     ],
     imageUrl: articleToolImg,
-  },
-  {
-    title: "Massage Remedial Care LLC",
-    link: "https://massageremedialcarellc.com/",
-    description:
-      "A public web app that show available services and pricing. Side Project.",
-    tags: ["React", "Tailwind", "Redux", "Vercel"],
-    imageUrl: mrcImg,
-  },
-  {
-    title: "Naxos Café & Restaurant",
-    link: "#",
-    description:
-      "A modern static website for a café and restaurant located in Mansfield, featuring an elegant dark theme and showcasing authentic flavors and specialty offerings.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind", "Vercel"],
-    imageUrl: naxosImg,
-  },
-  {
-    title: "HRD Documentation",
-    link: "https://rulebook.hrd-s.com/",
-    description:
-      "Systematized the procedure of requesting, approval, and stamping for ofﬁcial Documents (Procedure, Work Instructions, Process Flow) in HRD",
-    tags: ["Vue", "Vuetify", "CouchDB", "Node", "Express"],
-
-    imageUrl: hrdDocImg,
-  },
-  {
-    title: "HRD System",
-    link: "https://system.hrd-s.com/",
-    description:
-      "HRD collection of systems that contain Access center for all applications used in HRD",
-    tags: [
-      "DynamoDB",
-      "S3",
-      "API Gateway",
-      "Lambda",
-      "Vue",
-      "Vuetify",
-      "Node",
-      "Express",
-    ],
-    imageUrl: hrdSystemImg,
-  },
-  {
-    title: "HRD Production Control",
-    link: "https://pcms.hrd-s.com/",
-    description:
-      "System to monitor the output in different department, the status of production, and scheduling of task.",
-    tags: ["Vue", "Vuetify", "CouchDB", "MySQL", "MSSQL", "Node", "Express"],
-    imageUrl: pmsImg,
-  },
-  {
-    title: "HRD Internal Web Mail",
-    link: "https://webmail.hrd-s.com/",
-    description: "Replace email for internal usage inside HRD.",
-    tags: ["Vue", "Vuetify", "CouchDB", "Node", "Express"],
-    imageUrl: internalWebMailImg,
   },
 ] as const;
 

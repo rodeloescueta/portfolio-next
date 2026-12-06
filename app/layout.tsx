@@ -12,7 +12,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata = {
   title: "Rodelo Escueta",
   description:
-    "Rodelo is a full-stack developer with 10+ years of experience, specializing in startup automation and AI-enhanced development workflows.",
+    "Rodelo Escueta is a full-stack engineer who ships AI into real operations: scoped AI agents for an ISP and an AI-powered content OS with a production MCP connector.",
 };
 
 export default function RootLayout({

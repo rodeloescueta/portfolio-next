@@ -62,16 +62,14 @@ export default function Intro() {
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <span className="font-bold">Hello, I'm Rodelo.</span> I'm a self-taught{" "}
-        <span className="font-bold">Software Developer</span> with over{" "}
-        <span className="font-bold">10 years</span> of experience. I specialize
-        in <span className="font-bold">helping startups</span> automate internal
-        processes and <span className="font-bold">API integrations</span>.
-        Recently, I've been leveraging{" "}
-        <span className="font-bold">AI tools</span> like ChatGPT Pro and Cursor
-        to enhance my development workflow. I'm passionate about continuously
-        improving my skills, particularly in the fields of{" "}
-        <span className="font-bold">AI and automation</span>.
+        <span className="font-bold">Hello, I'm Rodelo.</span> I'm a{" "}
+        <span className="font-bold">full-stack engineer</span> who ships{" "}
+        <span className="font-bold">AI into real operations</span>, not demos.
+        Head of Tech at a Philippine ISP, where I built its operating platform
+        and <span className="font-bold">6 scoped AI agents</span> for staff.
+        Lead engineer on <span className="font-bold">Limitless OS</span>, an
+        AI-powered content OS with a production{" "}
+        <span className="font-bold">MCP connector</span>.
       </motion.h1>
 
       <motion.div
