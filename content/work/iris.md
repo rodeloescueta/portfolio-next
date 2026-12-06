@@ -1,4 +1,4 @@
-<!-- Case study content for /work/iris. Not rendered yet (UI pass pending). Source: Rodelo's IRIS agent, 2026-12-06. Hard problem #5 (Dec 2026 credential attack) held back pending OK. -->
+<!-- Case study content for /work/iris. Not rendered yet (UI pass pending). Source: Rodelo's IRIS agent, 2026-12-06. The Dec 2026 credential-attack story is intentionally excluded (Rodelo, 2026-12-06). -->
 
 # IRIS: the operating platform for a Philippine ISP
 
