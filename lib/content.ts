@@ -149,16 +149,16 @@ export const alsoBuilt = [
 
 export const experience = [
   {
-    role: "Principal Systems Architect",
-    org: "Imperial Network · Philippines",
-    date: "2025",
-    text: "Started in 2025 as a freelancer building the company website, then joined as Principal Systems Architect. Architect and technical lead of IRIS, the in-house platform that runs the ISP: billing, support, network actions and finance for 30k+ subscribers across 9 branches. Replaced UISP branch by branch. Designed the role-scoped AI agents staff use every day and built the least-privilege API they read from.",
-  },
-  {
     role: "Growth Systems Engineer",
     org: "The Limitless Company · US, remote",
     date: "Since 2025",
     text: "Lead engineer on Limitless OS: architecture, infrastructure, release pipeline, the AI Intelligence Layer, and an MCP connector with its own OAuth 2.1 server. Lead developer on the company's websites and lead funnels.",
+  },
+  {
+    role: "Principal Systems Architect",
+    org: "Imperial Network · Philippines",
+    date: "2025",
+    text: "Started in 2025 as a freelancer building the company website, then joined as Principal Systems Architect. Architect and technical lead of IRIS, the in-house platform that runs the ISP: billing, support, network actions and finance for 30k+ subscribers across 9 branches. Replaced UISP branch by branch. Designed the role-scoped AI agents staff use every day and built the least-privilege API they read from.",
   },
   {
     role: "Technical Lead",
