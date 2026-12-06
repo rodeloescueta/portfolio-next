@@ -24,10 +24,10 @@ export const hero = {
 };
 
 export const stats = [
-  { n: 30, suffix: "k+", k: "subscribers on IRIS" },
-  { n: 6, suffix: "", k: "role-scoped AI agents" },
-  { n: 150, suffix: "", k: "Limitless OS releases" },
-  { n: 34, suffix: "", k: "MCP tools for AI apps" },
+  { v: "150", k: "Limitless OS releases" },
+  { v: "34", k: "MCP tools for Claude" },
+  { v: "30k+", k: "subscribers on IRIS" },
+  { v: "6", k: "AI agents in daily use" },
 ];
 
 export type Stat = { v: string; k: string };
@@ -47,6 +47,7 @@ export type CaseStudy = {
   status: string;
   stack: string[];
   stats: Stat[];
+  tldr: { problem: string; built: string; result: string };
   gallery: { src: string; caption: string }[];
 };
 
@@ -74,6 +75,11 @@ export const caseStudies: CaseStudy[] = [
       { v: "34", k: "MCP tools" },
       { v: "19", k: "team members on it" },
     ],
+    tldr: {
+      problem: "A content agency ran on disconnected tools, so every handoff between researcher, writer, editor and client lost context.",
+      built: "One app that takes content from idea to published post, with a client portal, video review, publishing, an in-app AI layer and an MCP connector for Claude.",
+      result: "150 production releases since May 2026, used every day by the agency team and its clients.",
+    },
     gallery: [
       { src: "/limitless-os/card-publish-status.png", caption: "A card's publish status: every platform confirmed live" },
       { src: "/limitless-os/pipeline-kanban.png", caption: "The content pipeline, Kanban view (QA test data)" },
@@ -106,6 +112,11 @@ export const caseStudies: CaseStudy[] = [
       { v: "850+", k: "merged pull requests" },
       { v: "6", k: "role-based AI agents" },
     ],
+    tldr: {
+      problem: "The ISP ran on a vendor suite that could not manage its MikroTik network or bend to how it bills and collects, plus side tools and spreadsheets.",
+      built: "An in-house platform for billing, support, network actions and finance, with role-scoped AI agents that read live data through a least-privilege API.",
+      result: "9 branches and 30k+ subscribers moved off UISP, support in one place, and AI used daily by about 17 staff.",
+    },
     gallery: [
       { src: "/iris/01-dashboard.png", caption: "Operations dashboard" },
       { src: "/iris/02-client-detail.png", caption: "Customer profile with line status and billing" },

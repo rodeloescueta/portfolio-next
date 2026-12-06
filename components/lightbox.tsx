@@ -25,7 +25,7 @@ export default function Gallery({ items }: { items: { src: string; caption: stri
             <button onClick={() => setOpen(i)} className="group block w-full cursor-zoom-in overflow-hidden rounded-[10px] border border-[var(--line2)] bg-[var(--bg2)]" aria-label={`Enlarge: ${it.caption}`}>
               <Image src={it.src} alt={it.caption} width={1600} height={1000} className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]" sizes="(min-width: 768px) 520px, 100vw" />
             </button>
-            <figcaption className="mono mt-2 text-[11.5px] text-[var(--dim)]">{it.caption}</figcaption>
+            <figcaption className="mono mt-2 text-[12px] text-[var(--dim)]">{it.caption}</figcaption>
           </figure>
         ))}
       </div>

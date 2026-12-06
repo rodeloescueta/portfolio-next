@@ -1,16 +1,19 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 // ~60 dim dots drifting slowly, with faint lines between dots that come close.
 // Pauses when the tab is hidden; draws one still frame under prefers-reduced-motion.
+// Off on case study pages, where it would sit behind long-form text.
 export default function Constellation() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const off = usePathname().startsWith("/work");
 
   useEffect(() => {
     const c = ref.current;
     const ctx = c?.getContext("2d");
-    if (!c || !ctx) return;
+    if (off || !c || !ctx) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, raf = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -65,7 +68,8 @@ export default function Constellation() {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); document.removeEventListener("visibilitychange", onVis); mo.disconnect(); };
-  }, []);
+  }, [off]);
 
+  if (off) return null;
   return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0" />;
 }

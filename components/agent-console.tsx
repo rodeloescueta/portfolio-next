@@ -155,14 +155,14 @@ export default function AgentConsole({ stacked = false }: { stacked?: boolean })
             <circle ref={packet} className="packet" r="6" cx="80" cy="150" opacity="0" />
           </svg>
           <div aria-live="polite" className="mt-3 min-h-16 rounded-[10px] border border-[var(--line)] bg-[var(--bg)] px-3.5 py-3 text-sm leading-relaxed" style={{ color: reply.tone === "idle" ? "var(--muted)" : "var(--text)" }}>
-            <span className="mono mb-1 block text-[11px]" style={{ color: replyColor }}>{reply.who}</span>
+            <span className="mono mb-1 block text-[12px]" style={{ color: replyColor }}>{reply.who}</span>
             {reply.text}
           </div>
         </div>
 
         <div className="flex flex-col gap-5 p-4">
           <div>
-            <div className="kicker mb-2 text-[11px]">Agent</div>
+            <div className="kicker mb-2">Agent</div>
             <div className="flex flex-wrap gap-1.5">
               {(Object.keys(AGENTS) as AgentKey[]).map((k) => (
                 <button key={k} disabled={busy} onClick={() => setAgent(k)}
@@ -173,23 +173,23 @@ export default function AgentConsole({ stacked = false }: { stacked?: boolean })
               ))}
             </div>
             <div className="mt-2.5 flex flex-wrap gap-1">
-              {a.scopes.map((s) => <span key={s} className="mono rounded border border-[var(--line)] bg-[var(--bg)] px-1.5 py-0.5 text-[10.5px] text-[var(--muted)]">{s}</span>)}
+              {a.scopes.map((s) => <span key={s} className="mono rounded border border-[var(--line)] bg-[var(--bg)] px-1.5 py-0.5 text-[11.5px] text-[var(--muted)]">{s}</span>)}
             </div>
           </div>
           <div>
-            <div className="kicker mb-2 text-[11px]">Ask</div>
+            <div className="kicker mb-2">Ask</div>
             <div className="flex flex-col gap-1.5">
               {QUESTIONS.map((x) => (
                 <button key={x.q} disabled={busy} onClick={() => ask(x)}
                   className="flex cursor-pointer justify-between gap-2 rounded-lg border border-[var(--line2)] bg-[var(--bg)] px-3 py-2 text-left text-[13px] text-[var(--text)] transition-colors hover:border-[var(--accent)] disabled:cursor-wait disabled:opacity-50">
-                  <span>{x.q}</span><small className="mono whitespace-nowrap text-[10.5px] text-[var(--dim)]">{x.tool}</small>
+                  <span>{x.q}</span><small className="mono whitespace-nowrap text-[11.5px] text-[var(--dim)]">{x.tool}</small>
                 </button>
               ))}
             </div>
           </div>
           <div>
-            <div className="kicker mb-2 text-[11px]">Tool calls</div>
-            <div className="log-fade mono flex h-[150px] flex-col justify-end overflow-hidden text-[11.5px] leading-[1.75] text-[var(--muted)]">
+            <div className="kicker mb-2">Tool calls</div>
+            <div className="log-fade mono flex h-[150px] flex-col justify-end overflow-hidden text-[12px] leading-[1.75] text-[var(--muted)]">
               {log.map((l) => (
                 <div key={l.id} className="log-in truncate" style={{ color: l.c === "ok" ? "var(--accent)" : l.c === "no" ? "var(--deny)" : undefined }}>{l.t}</div>
               ))}

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { hero } from "@/lib/content";
+import CountUp from "@/components/count-up";
+import { hero, stats } from "@/lib/content";
 
 const chips = [
   { href: "#projects", label: "Projects", icon: "▦" },
@@ -47,23 +48,33 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={root} className="hero-spot relative flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center overflow-hidden px-6 pb-16 text-center">
+    <section ref={root} className="hero-spot relative flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center overflow-hidden px-6 pt-12 pb-12 text-center">
       <div ref={face} className="relative will-change-transform">
         <div className="absolute -inset-3 rounded-full bg-[var(--accent)] opacity-25 blur-2xl" />
-        <Image src="/avatar.jpg" alt="Rodelo Escueta" width={200} height={200} priority
-          className="relative aspect-square h-40 w-40 shrink-0 rounded-full border-2 border-[var(--accent)] object-cover shadow-2xl sm:h-48 sm:w-48" />
-        <span className="absolute -right-1 bottom-3 rounded-full border border-[var(--line2)] bg-[var(--bg2)] px-2 py-0.5 text-lg" aria-hidden>
+        <Image src="/avatar.jpg" alt="Rodelo Escueta" width={128} height={128} priority
+          className="relative aspect-square h-24 w-24 shrink-0 rounded-full border-2 border-[var(--accent)] object-cover shadow-2xl sm:h-28 sm:w-28" />
+        <span className="absolute -right-3 -bottom-1 rounded-full border border-[var(--line2)] bg-[var(--bg2)] px-1.5 py-0.5 text-base" aria-hidden>
           <span ref={wave} className="inline-block origin-[70%_80%]">👋</span>
         </span>
       </div>
 
-      <p className="mt-8 text-lg text-[var(--muted)]">Hey, I&apos;m Rodelo</p>
+      <p className="mt-6 text-lg text-[var(--muted)]">Hey, I&apos;m Rodelo</p>
       <h1 className="mt-2 max-w-[980px] text-[clamp(40px,7vw,84px)] leading-[1.02] font-bold tracking-[-0.04em]">
         {hero.headline[0]}<span className="text-[var(--accent)]">{hero.headline[1]}</span>{hero.headline[2]}
       </h1>
-      <p className="mt-5 max-w-[640px] text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+      <p className="mt-5 max-w-[640px] text-base leading-relaxed text-balance text-[var(--muted)] sm:text-lg">
         {hero.lede.map((p, i) => (p.b ? <b key={i} className="font-medium text-[var(--text)]">{p.t}</b> : <span key={i}>{p.t}</span>))}
       </p>
+
+      <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-4 sm:flex sm:gap-10">
+        {stats.map((s) => (
+          <div key={s.k} className="flex flex-col items-center">
+            <dt className="sr-only">{s.k}</dt>
+            <dd className="order-first text-[28px] leading-none font-bold tracking-tight tabular-nums text-[var(--text)]"><CountUp value={s.v} /></dd>
+            <span className="mono mt-1.5 text-[12px] text-[var(--muted)]" aria-hidden>{s.k}</span>
+          </div>
+        ))}
+      </dl>
 
       <nav aria-label="Jump to" className="mt-9 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {chips.map((c) => (
@@ -75,7 +86,6 @@ export default function Hero() {
         ))}
       </nav>
 
-      <a href="#projects" className="mono absolute bottom-6 text-[11px] text-[var(--dim)] no-underline hover:text-[var(--text)]">scroll ↓</a>
     </section>
   );
 }

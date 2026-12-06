@@ -22,12 +22,17 @@ export default function Nav() {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <a href="/CV.pdf" className="mono rounded-full border border-[var(--line2)] bg-[var(--bg2)] px-3 py-1.5 text-[11px] text-[var(--muted)] no-underline hover:text-[var(--text)]">
+          <a href="/CV.pdf" className="mono rounded-full border border-[var(--line2)] bg-[var(--bg2)] px-3 py-1.5 text-[12px] text-[var(--muted)] no-underline hover:text-[var(--text)]">
             CV.pdf
           </a>
           <ThemeToggle />
         </div>
       </nav>
+      <div className="wrap flex justify-center gap-6 pb-2.5 text-[13px] sm:hidden">
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} className="text-[var(--muted)] no-underline hover:text-[var(--text)]">{l.label}</Link>
+        ))}
+      </div>
     </header>
   );
 }

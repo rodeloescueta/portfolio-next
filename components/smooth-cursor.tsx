@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
-// Smooth cursor in the spirit of Magic UI's SmoothCursor: a small dot that follows the pointer
-// on a spring and grows over links and buttons. Only on devices with a fine pointer that hover;
-// phones and tablets keep the native cursor. Off under prefers-reduced-motion.
+// Decorative follower in the spirit of Magic UI's SmoothCursor: a ring trails the native cursor
+// (which stays visible, so links still show the hand) and grows over links and buttons.
+// Only on devices with a fine pointer that hover. Off under prefers-reduced-motion.
 export default function SmoothCursor() {
   const [on, setOn] = useState(false);
   const [hot, setHot] = useState(false);
@@ -19,7 +19,6 @@ export default function SmoothCursor() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fine || reduce) return;
     setOn(true);
-    document.documentElement.classList.add("smooth-cursor");
     const move = (e: PointerEvent) => {
       x.set(e.clientX); y.set(e.clientY);
       const t = e.target as Element | null;
@@ -31,7 +30,6 @@ export default function SmoothCursor() {
     window.addEventListener("pointerdown", dn); window.addEventListener("pointerup", up);
     document.addEventListener("pointerleave", leave);
     return () => {
-      document.documentElement.classList.remove("smooth-cursor");
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerdown", dn); window.removeEventListener("pointerup", up);
       document.removeEventListener("pointerleave", leave);
@@ -40,9 +38,9 @@ export default function SmoothCursor() {
 
   if (!on) return null;
   return (
-    <motion.div aria-hidden className="pointer-events-none fixed top-0 left-0 z-[200] -translate-x-1/2 -translate-y-1/2 rounded-full mix-blend-difference"
-      style={{ x: sx, y: sy, backgroundColor: "#ffffff" }}
-      animate={{ width: hot ? 38 : 12, height: hot ? 38 : 12, opacity: hot ? 0.9 : 1, scale: down ? 0.8 : 1 }}
+    <motion.div aria-hidden className="pointer-events-none fixed top-0 left-0 z-[200] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-white mix-blend-difference"
+      style={{ x: sx, y: sy }}
+      animate={{ width: hot ? 44 : 26, height: hot ? 44 : 26, opacity: hot ? 0.9 : 0.5, scale: down ? 0.8 : 1 }}
       transition={{ type: "spring", stiffness: 400, damping: 28 }} />
   );
 }

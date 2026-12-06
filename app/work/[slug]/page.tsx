@@ -28,6 +28,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 const text = (n: React.ReactNode): string =>
   typeof n === "string" ? n : Array.isArray(n) ? n.map(text).join("") : n && typeof n === "object" && "props" in n ? text((n as { props: { children?: React.ReactNode } }).props.children) : "";
 
+function Md({ src }: { src: string }) {
+  if (!src.trim()) return null;
+  return (
+    <div className="prose">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          h2: ({ children }) => <h2 id={slugify(text(children))}>{children}</h2>,
+          h3: ({ children }) => <h3 id={slugify(text(children))}>{children}</h3>,
+        }}
+      >
+        {src}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = caseStudies.find((x) => x.slug === slug);
@@ -35,9 +52,22 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const { body, toc } = await loadCaseStudy(slug);
   const others = caseStudies.filter((x) => x.slug !== slug);
 
+  // Screenshots go right after "What I built"; the IRIS demo right after "The AI layer".
+  const parts = body.split(/(?=^## )/m);
+  const aiAt = parts.findIndex((p) => p.startsWith("## The AI layer"));
+  const cut = aiAt === -1 ? parts.length : aiAt;
+  const intro = parts.slice(0, cut).join(""), ai = parts[cut] ?? "", rest = parts.slice(cut + 1).join("");
+  const aiId = slugify("The AI layer");
+  const fullToc = toc.flatMap((t) => {
+    if (t.id !== aiId) return [t];
+    const out = [{ id: "screenshots", title: "Screenshots" }, t];
+    if (slug === "iris") out.push({ id: "try-it", title: "Try the scope check" });
+    return out;
+  });
+
   return (
     <article className="wrap pt-12">
-      <Link href="/#work" className="mono text-[12px] text-[var(--muted)] no-underline hover:text-[var(--text)]">← All work</Link>
+      <Link href="/#projects" className="mono text-[12px] text-[var(--muted)] no-underline hover:text-[var(--text)]">← All work</Link>
 
       <header className="mt-6">
         <div className="flex flex-wrap gap-1.5">
@@ -47,11 +77,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <h1 className="mt-5 text-[clamp(40px,6vw,68px)] leading-[1.02] font-bold tracking-[-0.035em]">{c.title}</h1>
         <p className="mt-4 max-w-[760px] text-xl leading-relaxed text-[var(--muted)]">{c.oneLiner}</p>
 
-        <dl className="panel mt-8 grid gap-px overflow-hidden bg-[var(--line)] p-0 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="panel mt-8 grid grid-cols-2 gap-px overflow-hidden bg-[var(--line)] p-0 lg:grid-cols-4">
           {[["Role", c.role], ["Team", c.team], ["Timeline", c.timeline], ["Status", c.status]].map(([k, v]) => (
-            <div key={k} className="bg-[var(--bg2)] p-5">
-              <dt className="kicker text-[11px]">{k}</dt>
-              <dd className="mt-2 text-[14px] leading-relaxed text-[var(--text)]">{v}</dd>
+            <div key={k} className="bg-[var(--bg2)] p-4 sm:p-5">
+              <dt className="kicker">{k}</dt>
+              <dd className="mt-2 line-clamp-4 text-[13.5px] leading-relaxed text-[var(--text)] sm:line-clamp-none sm:text-[14px]">{v}</dd>
             </div>
           ))}
         </dl>
@@ -60,40 +90,48 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {c.stats.map((s) => (
             <div key={s.k} className="bg-[var(--bg2)] p-5">
               <div className="text-[28px] font-bold tracking-tight tabular-nums"><CountUp value={s.v} /></div>
-              <div className="mono mt-1 text-[11px] text-[var(--muted)]">{s.k}</div>
+              <div className="mono mt-1 text-[12px] text-[var(--muted)]">{s.k}</div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-4 rounded-[14px] border border-[var(--accent)] bg-[var(--accent-soft)] p-5 sm:p-6">
+          <div className="kicker text-[var(--accent)]">In 60 seconds</div>
+          <dl className="mt-3 grid gap-4 sm:grid-cols-3">
+            {([["Problem", c.tldr.problem], ["What I built", c.tldr.built], ["Result", c.tldr.result]] as const).map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-[13px] font-semibold text-[var(--text)]">{k}</dt>
+                <dd className="mt-1 text-[14.5px] leading-relaxed text-[var(--text)] opacity-85">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </header>
 
       <div className="mt-6 grid gap-12 lg:grid-cols-[200px_1fr]">
         <aside className="hidden lg:block">
           <nav className="sticky top-24" aria-label="On this page">
-            <div className="kicker mb-3 text-[11px]">On this page</div>
+            <div className="kicker mb-3">On this page</div>
             <ul className="flex flex-col gap-2 border-l border-[var(--line2)]">
-              {toc.map((t) => (
+              {fullToc.map((t) => (
                 <li key={t.id}><a href={`#${t.id}`} className="-ml-px block border-l border-transparent pl-3 text-[13px] text-[var(--muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]">{t.title}</a></li>
               ))}
-              {slug === "iris" && <li><a href="#try-it" className="-ml-px block border-l border-transparent pl-3 text-[13px] text-[var(--muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]">Try the scope check</a></li>}
-              <li><a href="#screenshots" className="-ml-px block border-l border-transparent pl-3 text-[13px] text-[var(--muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]">Screenshots</a></li>
             </ul>
-            <div className="kicker mt-8 mb-3 text-[11px]">Stack</div>
-            <div className="flex flex-wrap gap-1">{c.stack.map((s) => <span key={s} className="mono text-[11px] text-[var(--dim)]">#{s}</span>)}</div>
+            <div className="kicker mt-8 mb-3">Stack</div>
+            <div className="flex flex-wrap gap-1">{c.stack.map((s) => <span key={s} className="mono text-[12px] text-[var(--dim)]">#{s}</span>)}</div>
           </nav>
         </aside>
 
         <div className="min-w-0 max-w-[760px]">
-          <div className="prose">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              components={{
-                h2: ({ children }) => <h2 id={slugify(text(children))}>{children}</h2>,
-                h3: ({ children }) => <h3 id={slugify(text(children))}>{children}</h3>,
-              }}
-            >
-              {body}
-            </ReactMarkdown>
-          </div>
+          <Md src={intro} />
+
+          <section id="screenshots" className="mt-14 scroll-mt-24">
+            <h2 className="mb-3 text-[26px] font-bold tracking-tight">Screenshots</h2>
+            <p className="mb-6 text-[15px] text-[var(--muted)]">From development and test environments with made-up data, so some titles are test placeholders. Click to enlarge.</p>
+            <Gallery items={c.gallery} />
+          </section>
+
+          <Md src={ai} />
 
           {slug === "iris" && (
             <section id="try-it" className="mt-14 scroll-mt-24">
@@ -103,11 +141,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </section>
           )}
 
-          <section id="screenshots" className="mt-14 scroll-mt-24">
-            <h2 className="mb-5 text-[26px] font-bold tracking-tight">Screenshots</h2>
-            <p className="mb-6 text-[15px] text-[var(--muted)]">From development and test environments with made-up data, so some titles are test placeholders. Click to enlarge.</p>
-            <Gallery items={c.gallery} />
-          </section>
+          <Md src={rest} />
         </div>
       </div>
 
