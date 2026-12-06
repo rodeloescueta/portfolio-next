@@ -90,7 +90,7 @@ export const links = [
 
 export const experiencesData = [
   {
-    title: "Principal Software Architect",
+    title: "Principal Systems Architect",
     location: "Imperial Network, Philippines",
     description:
       "Architect and technical lead of IRIS, the in-house platform that runs a Philippine ISP: billing, support, network actions and finance for 30k+ subscribers across 9 branches. Replaced UISP branch by branch, and designed the role-scoped AI agents staff use every day, reading live data through a least-privilege API I built.",

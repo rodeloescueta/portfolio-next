@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Role** | Principal Software Architect, Imperial Network. Architect and technical lead of IRIS. |
+| **Role** | Principal Systems Architect, Imperial Network. Architect and technical lead of IRIS. |
 | **Team (by role)** | Me, a full-stack developer reporting to me, a second developer (fiber and device management), a NOC developer, a systems maintainer who runs QA passes, and the network engineering team. |
 | **Timeline** | February 2026 to now (December 2026). |
 | **Status** | Live in production. Used daily by billing, support, NOC, finance, sales and warehouse staff. |

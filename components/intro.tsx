@@ -65,7 +65,7 @@ export default function Intro() {
         <span className="font-bold">Hello, I'm Rodelo.</span> I'm a{" "}
         <span className="font-bold">full-stack engineer</span> who ships{" "}
         <span className="font-bold">AI into real operations</span>, not demos.
-        Principal architect of the platform that runs a Philippine ISP, with{" "}
+        Principal systems architect of the platform that runs a Philippine ISP, with{" "}
         <span className="font-bold">30k+ subscribers</span> and{" "}
         <span className="font-bold">6 role-scoped AI agents</span> for staff.
         Lead engineer on <span className="font-bold">Limitless OS</span>, an
