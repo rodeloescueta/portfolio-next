@@ -61,6 +61,7 @@ import scrtImg from "@/public/scrt.png";
 import wordpressSubmitterImg from "@/public/Wordpress-submitter.png";
 import wikiToolImg from "@/public/wiki-tool.png";
 import konkerImg from "@/public/konker.png";
+import irisImg from "@/public/iris/01-dashboard.png";
 import limitlessOsImg from "@/public/limitless-os.png";
 import limitlessSitesImg from "@/public/limitless-websites.png";
 
@@ -88,6 +89,14 @@ export const links = [
 ] as const;
 
 export const experiencesData = [
+  {
+    title: "Principal Software Architect",
+    location: "Imperial Network, Philippines",
+    description:
+      "Architect and technical lead of IRIS, the in-house platform that runs a Philippine ISP: billing, support, network actions and finance for 30k+ subscribers across 9 branches. Replaced UISP branch by branch, and designed the role-scoped AI agents staff use every day, reading live data through a least-privilege API I built.",
+    icon: React.createElement(FaServer),
+    date: "2026 - Present",
+  },
   {
     title: "Growth Systems Engineer",
     location: "The Limitless Company, Remote",
@@ -139,6 +148,25 @@ export const experiencesData = [
 ] as const;
 
 export const projectsData = [
+  {
+    title: "IRIS",
+    link: "#",
+    description:
+      "The platform that runs Imperial Network, a Philippine ISP: billing, support, network actions and finance for 30k+ subscribers across 9 branches. It replaced UISP branch by branch and gives staff role-scoped AI agents that read live customer and network data through a least-privilege API. 160k+ invoices and 42k+ support tickets handled.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Docker",
+      "MikroTik",
+      "AI agents",
+      "LLM integration",
+    ],
+    imageUrl: irisImg,
+  },
   {
     title: "Limitless OS",
     link: "#",
